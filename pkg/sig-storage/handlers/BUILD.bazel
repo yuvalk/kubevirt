@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "handlers",
+    srcs = [
+        "volume-manager.go",
+    ],
+    importpath = "kubevirt.io/kubevirt/pkg/sig-storage/handlers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/common/interfaces:interfaces",
+        "//pkg/virt-launcher/virtwrap/api:api",
+        "//staging/src/kubevirt.io/api/core/v1:core",
+        "//staging/src/kubevirt.io/client-go/log:log",
+    ],
+)

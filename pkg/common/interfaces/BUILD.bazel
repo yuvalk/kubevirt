@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "interfaces",
+    srcs = [
+        "lifecycle.go",
+        "network.go", 
+        "storage.go",
+    ],
+    importpath = "kubevirt.io/kubevirt/pkg/common/interfaces",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/virt-launcher/virtwrap/api:api",
+        "//staging/src/kubevirt.io/api/core/v1:core",
+    ],
+)
